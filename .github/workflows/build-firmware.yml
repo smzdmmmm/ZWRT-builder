@@ -442,9 +442,9 @@ jobs:
           fi
           echo "ready=true" >> "$GITHUB_OUTPUT"
 
-    - name: Remove luci feed passwall symlink
-        run: rm -f "$ZWRT_DIR/package/feeds/luci/luci-app-passwall"
-      - name: Save feeds/ cache
+      - name: Remove luci feed passwall symlink
+          run: rm -f "$ZWRT_DIR/package/feeds/luci/luci-app-passwall"
+        - name: Save feeds/ cache
         if: needs.plan.outputs.no_cache != 'true' && steps.feeds-ready.outputs.ready == 'true' && steps.feeds-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
