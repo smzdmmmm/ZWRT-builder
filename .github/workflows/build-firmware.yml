@@ -443,7 +443,7 @@ jobs:
           echo "ready=true" >> "$GITHUB_OUTPUT"
 
       - name: Remove luci feed passwall symlink
-        run: rm -f "$ZWRT_DIR/package/feeds/luci/luci-app-passwall"
+        run: rm -f "$ZWRT_DIR/package/feeds/luci/luci-app-passwall" && cd $ZWRT_DIR/feeds/packages/lang/rust && sed -i s/download-ci-llvm=true/download-ci-llvm=false/ Makefile && grep -n download-ci-llvm Makefile && ! grep -q download-ci-llvm=true Makefile
       - name: Save feeds/ cache
         if: needs.plan.outputs.no_cache != 'true' && steps.feeds-ready.outputs.ready == 'true' && steps.feeds-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
